@@ -55,7 +55,8 @@ export const INTAKE_CLAUSE =
   "Les défauts constatés après la remise en marche de l’appareil (par exemple clavier, Wi-Fi ou écran), souvent liés à la même cause, " +
   "ne résultent pas de notre intervention : nous vous en informons et ils font l’objet d’un devis séparé, soumis à votre accord. " +
   // Ajout validé le 22/11/2026 : nettoyage après surchauffe (aussi sur le site, page Nettoyage et maintenance)
-  "Un nettoyage interne ou un remplacement de pâte thermique rétablit le refroidissement mais ne répare pas les composants déjà abîmés par une surchauffe : " +
+  // 27/11/2026 : métal liquide ajouté (PS5)
+  "Un nettoyage interne ou un remplacement de pâte thermique ou de métal liquide rétablit le refroidissement mais ne répare pas les composants déjà abîmés par une surchauffe : " +
   "l’appareil peut encore s’éteindre après l’entretien, et le nettoyage réalisé reste dû.";
 export const INTAKE_CLAUSE_DUE =
   "La réparation de la panne décrite reste due, même si vous refusez ce devis complémentaire.";
@@ -63,7 +64,7 @@ export const INTAKE_CLAUSE_DUE =
 export const INTAKE_CLAUSE_PRINT =
   "Les fonctions non testables n’ont pas pu être vérifiées au dépôt. La réparation porte uniquement sur la panne décrite ; " +
   "les défauts constatés après la remise en marche, souvent liés à la même cause, ne résultent pas de notre intervention et font l’objet d’un devis séparé, soumis à votre accord. " +
-  "Un nettoyage ne répare pas les composants déjà abîmés par une surchauffe : si l’appareil s’éteint encore, le nettoyage réalisé reste dû.";
+  "Un nettoyage, même avec remplacement de la pâte thermique ou du métal liquide, ne répare pas les composants déjà abîmés par une surchauffe : si l’appareil s’éteint encore, le nettoyage réalisé reste dû.";
 
 export const emptyIntake = () => ({ powers_on: null, functions: {}, physical: [], autre_label: "" });
 

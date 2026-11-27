@@ -12,6 +12,7 @@ import { useRoute } from "@react-navigation/native";
 import CustomAlert from "../components/CustomAlert";
 import BackButton from "../components/BackButton";
 import { restitutionSummary } from "../utils/repairCheck";
+import { RESTITUTION_CLAUSE_SURCHAUFFE } from "../utils/intakeCheck";
 
 // Normalise la signature pour <Image> et pour <img src="...">
 const normalizeSignatureUri = (sig) => {
@@ -172,10 +173,15 @@ export default function PrintPage({ navigation }) {
           <h5>Signature du client :</h5>
           ${
             signatureUri
-              ? `<img src="${signatureUri}" style="width: 45%; height: auto;" />`
+              ? `<img src="${signatureUri}" style="width: 65%; height: auto;" />`
               : "<p>___________________________</p>"
           }
         </div>
+
+        <!-- Clause surchauffe, toutes interventions (27/11/2026) -->
+        <p style="border:1px solid #000; padding:6px 8px; margin-top:12px; font-size:10.5px;">
+          <strong>Après une surchauffe :</strong> ${RESTITUTION_CLAUSE_SURCHAUFFE}
+        </p>
 
         <p style="font-size:7px; color:#666; text-align:justify; margin-top:15px;">
           Conformément au RGPD, vos données personnelles (dont votre signature) sont
@@ -298,6 +304,11 @@ export default function PrintPage({ navigation }) {
         </View>
       )}
 
+      <Text style={styles.clauseBox}>
+        <Text style={styles.boldText}>Après une surchauffe : </Text>
+        {RESTITUTION_CLAUSE_SURCHAUFFE}
+      </Text>
+
       <TouchableOpacity style={styles.printButton} onPress={handlePrint}>
         <Text style={styles.printButtonText}>Imprimer</Text>
       </TouchableOpacity>
@@ -370,7 +381,16 @@ const styles = StyleSheet.create({
     marginTop: 40,
     borderWidth: 1,
     borderColor: "#ccc",
-    height: 150,
+    height: 220,
+  },
+  clauseBox: {
+    marginTop: 20,
+    borderWidth: 1,
+    borderColor: "#000",
+    padding: 10,
+    fontSize: 14,
+    lineHeight: 19,
+    color: "#333",
   },
   signatureImage: { width: "100%", height: "100%" },
   printButton: {

@@ -66,6 +66,12 @@ export const INTAKE_CLAUSE_PRINT =
   "les défauts constatés après la remise en marche, souvent liés à la même cause, ne résultent pas de notre intervention et font l’objet d’un devis séparé, soumis à votre accord. " +
   "Un nettoyage, même avec remplacement de la pâte thermique ou du métal liquide, ne répare pas les composants déjà abîmés par une surchauffe : si l’appareil s’éteint encore, le nettoyage réalisé reste dû.";
 
+// Attestation de restitution (PrintPage, SignaturePage), toutes interventions (27/11/2026)
+export const RESTITUTION_CLAUSE_SURCHAUFFE =
+  "Un nettoyage interne ou un remplacement de pâte thermique ou de métal liquide rétablit le refroidissement, " +
+  "mais ne répare pas les composants déjà abîmés par une surchauffe : un arrêt ultérieur de l’appareil lié à ces composants " +
+  "n’est pas couvert par la garantie.";
+
 export const emptyIntake = () => ({ powers_on: null, functions: {}, physical: [], autre_label: "" });
 
 // Accepte null, une chaîne JSON ou un objet ; renvoie toujours un objet complet.

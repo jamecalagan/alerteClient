@@ -17,6 +17,7 @@ import AlertBox from "../components/AlertBox";
 import { fetchUnpaidOrders, formatEuro } from "../utils/clientDues";
 import BackButton from "../components/BackButton";
 import { restitutionSummary } from "../utils/repairCheck";
+import { RESTITUTION_CLAUSE_SURCHAUFFE } from "../utils/intakeCheck";
 
 export default function SignaturePage({ route, navigation }) {
   const { clientId, interventionId } = route.params || {};
@@ -441,8 +442,15 @@ export default function SignaturePage({ route, navigation }) {
             })()}
             {"\n\n"}Fait à : Drancy
             {"\n"}Le : {new Date().toLocaleDateString("fr-FR")}
-            {"\n"}Signature du client :
           </Text>
+
+          {/* Clause surchauffe, toutes interventions (27/11/2026) */}
+          <Text style={styles.clauseBox}>
+            <Text style={styles.boldText}>Après une surchauffe : </Text>
+            {RESTITUTION_CLAUSE_SURCHAUFFE}
+          </Text>
+
+          <Text style={styles.fixedText}>Signature du client :</Text>
 
           <View style={{ height: 300, marginTop: 10, marginBottom: 10 }}>
             <Signature
@@ -581,6 +589,17 @@ const styles = StyleSheet.create({
   },
   buttonText: { color: "#fff", fontWeight: "bold", textAlign: "center" },
   boldText: { fontSize: 16, color: "#000000", fontWeight: "bold" },
+  clauseBox: {
+    marginTop: 12,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: "#000",
+    backgroundColor: "#fff",
+    padding: 10,
+    fontSize: 16,
+    lineHeight: 20,
+    color: "#000",
+  },
 
   existingSigBox: {
     backgroundColor: "#fff",

@@ -20,6 +20,7 @@ import {
   INTAKE_STATES,
   INTAKE_CLAUSE,
   INTAKE_CLAUSE_DUE,
+  INTAKE_CLAUSE_SURCHAUFFE,
 } from "../utils/intakeCheck";
 
 // ———————————————————————————————————————————
@@ -338,6 +339,14 @@ export default function SignatureClient() {
               </Text>
             </View>
           ) : null}
+
+          {/* Clause surchauffe : toutes interventions (27/11/2026) */}
+          <View style={[styles.card, { borderColor: "#000" }]}>
+            <Text style={styles.line}>
+              <Text style={{ fontWeight: "bold" }}>Après une surchauffe : </Text>
+              {INTAKE_CLAUSE_SURCHAUFFE}
+            </Text>
+          </View>
 
           <Text style={styles.locationLine}>
             Fait à : Drancy, le : {new Date().toLocaleDateString("fr-FR")}

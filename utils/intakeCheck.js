@@ -53,18 +53,22 @@ export const INTAKE_PHYSICAL = [
 export const INTAKE_CLAUSE =
   "Les fonctions marquées « non testable » n’ont pas pu être vérifiées au dépôt. La réparation porte uniquement sur la panne décrite. " +
   "Les défauts constatés après la remise en marche de l’appareil (par exemple clavier, Wi-Fi ou écran), souvent liés à la même cause, " +
-  "ne résultent pas de notre intervention : nous vous en informons et ils font l’objet d’un devis séparé, soumis à votre accord. " +
-  // Ajout validé le 22/11/2026 : nettoyage après surchauffe (aussi sur le site, page Nettoyage et maintenance)
-  // 27/11/2026 : métal liquide ajouté (PS5)
-  "Un nettoyage interne ou un remplacement de pâte thermique ou de métal liquide rétablit le refroidissement mais ne répare pas les composants déjà abîmés par une surchauffe : " +
-  "l’appareil peut encore s’éteindre après l’entretien, et le nettoyage réalisé reste dû.";
+  "ne résultent pas de notre intervention : nous vous en informons et ils font l’objet d’un devis séparé, soumis à votre accord.";
 export const INTAKE_CLAUSE_DUE =
   "La réparation de la panne décrite reste due, même si vous refusez ce devis complémentaire.";
 // Version courte pour la fiche imprimée A5 (même sens, moins de place)
 export const INTAKE_CLAUSE_PRINT =
   "Les fonctions non testables n’ont pas pu être vérifiées au dépôt. La réparation porte uniquement sur la panne décrite ; " +
-  "les défauts constatés après la remise en marche, souvent liés à la même cause, ne résultent pas de notre intervention et font l’objet d’un devis séparé, soumis à votre accord. " +
-  "Un nettoyage, même avec remplacement de la pâte thermique ou du métal liquide, ne répare pas les composants déjà abîmés par une surchauffe : si l’appareil s’éteint encore, le nettoyage réalisé reste dû.";
+  "les défauts constatés après la remise en marche, souvent liés à la même cause, ne résultent pas de notre intervention et font l’objet d’un devis séparé, soumis à votre accord.";
+
+// Fiche de dépôt (écran et impression), TOUTES interventions, dans un cadre, même sans « État à la réception ».
+// Validé le 22/11/2026 (aussi sur le site, page Nettoyage et maintenance), métal liquide ajouté le 27/11/2026.
+export const INTAKE_CLAUSE_SURCHAUFFE =
+  "Un nettoyage interne ou un remplacement de pâte thermique ou de métal liquide rétablit le refroidissement, " +
+  "mais ne répare pas les composants déjà abîmés par une surchauffe : l’appareil peut encore s’éteindre après l’entretien, " +
+  "et le nettoyage réalisé reste dû.";
+export const surchauffeHtml = () =>
+  `<div class="surchauffe-box"><strong>Après une surchauffe :</strong> ${esc(INTAKE_CLAUSE_SURCHAUFFE)}</div>`;
 
 // Attestation de restitution (PrintPage, SignaturePage), toutes interventions (27/11/2026)
 export const RESTITUTION_CLAUSE_SURCHAUFFE =
@@ -171,4 +175,5 @@ export const INTAKE_PRINT_CSS = `
   .intake-line { font-size: 8px; color: #222; margin-bottom: 1px; line-height: 1.25; }
   .intake-clause { font-size: 7.5px; color: #222; margin-top: 3px; line-height: 1.25; }
   .intake-clause strong { color: #b91c1c; }
+  .surchauffe-box { border: 1px solid #000; border-radius: 4px; padding: 4px 6px; margin: 4px 0; font-size: 8.5px; color: #000; line-height: 1.3; }
 `;

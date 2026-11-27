@@ -23,6 +23,8 @@ import {
   INTAKE_STATES,
   INTAKE_CLAUSE,
   INTAKE_CLAUSE_DUE,
+  INTAKE_CLAUSE_SURCHAUFFE,
+  surchauffeHtml,
 } from "../utils/intakeCheck";
 
 // ———————————————————————————————————————————
@@ -519,6 +521,7 @@ export default function ClientPreviewPage() {
               : ""
           }
           ${intakeHtml(itv.intake_check)}
+          ${surchauffeHtml()}
           <p class="terms-text">En signant ce document, vous acceptez les conditions ci-dessus.</p>
           <p class="info-recup">
             Ce document (ou sa photo) est à présenter (par vous ou par un tiers
@@ -716,6 +719,7 @@ ${
   <p class="terms-text">En cas de perte de données lors d’une prestation et/ou d’une manipulation, qu’elle soit d’origine logicielle ou matérielle, le client (particulier ou professionnel) ne pourra prétendre à aucune indemnisation, qu'il ait ou non une sauvegarde récente ou ancienne de ses données sur un autre support.</p>
   <p class="terms-text">Toute intervention effectuée par le personnel d'AVENIR INFORMATIQUE se fait sous l’entière responsabilité du client. AVENIR INFORMATIQUE ne pourra en aucun cas être tenue responsable de la perte éventuelle d’informations. Le client reste donc seul responsable de ses données.</p>
   ${intakeHtml(intervention.intake_check)}
+  ${surchauffeHtml()}
   <p class="terms-text">En signant ce document, vous acceptez les conditions ci-dessus.</p>
   ${
     intervention.accept_screen_risk
@@ -970,6 +974,11 @@ ${checkupSignatureHtml}
               <Text style={styles.orderNonCancelableText}>{INTAKE_CLAUSE_DUE}</Text>
             </View>
           ) : null}
+          {/* Clause surchauffe : toutes interventions (27/11/2026) */}
+          <Text style={styles.surchauffeBox}>
+            <Text style={{ fontWeight: "bold" }}>Après une surchauffe : </Text>
+            {INTAKE_CLAUSE_SURCHAUFFE}
+          </Text>
           <Text style={styles.termsText}>
             En signant ce document, vous acceptez les conditions ci-dessus.
           </Text>
@@ -1182,6 +1191,16 @@ const styles = StyleSheet.create({
   },
   termsSection: {
     marginBottom: 20,
+  },
+  surchauffeBox: {
+    borderWidth: 1,
+    borderColor: "#000",
+    borderRadius: 6,
+    padding: 8,
+    marginVertical: 6,
+    fontSize: 14,
+    lineHeight: 19,
+    color: "#111",
   },
   termsText: {
     fontSize: 14,

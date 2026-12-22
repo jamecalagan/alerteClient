@@ -50,6 +50,9 @@ export default function ClientNotificationsPage() {
         "Bonjour, votre {type} est prêt(e). N'oubliez pas le bon de restitution, merci",
         "Merci de nous rappeler concernant votre {type}.",
         "Votre {type} est disponible en boutique.",
+        // Panne non résolue + proposition de reprise pour pièces (validé le 22/12/2026, reprise 50 €)
+        // {type} n'est remplacé qu'une seule fois (replace) : ne le mettre qu'une fois dans le texte
+        "Bonjour, malgré plusieurs tests et tentatives, nous n'avons malheureusement pas réussi à remettre votre {type} en marche : la panne se situe sur la carte mère et nous ne pouvons pas vous garantir une réparation fiable. Nous en sommes sincèrement désolés. Comme la panne n'a pas pu être résolue, vous n'avez rien à régler. Si vous le souhaitez, nous pouvons aussi vous la reprendre pour pièces, à 50 €. Sinon, elle est disponible en boutique du lundi au vendredi. Nous restons à votre disposition au 01 41 60 18 18.",
         "⚠️ Bonjour, votre matériel est prêt depuis plus de 30 jours. Sans récupération rapide, des frais de stockage seront appliqués. Passé ce délai, il sera considéré comme abandonné et pourra faire l’objet d’une destruction.",
     ];
 
